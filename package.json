@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-packager . Companion --platform=win32 --arch=x64 --overwrite"
+    "build": "powershell -Command \"Stop-Process -Name 'Companion' -Force -ErrorAction SilentlyContinue\" && electron-packager . Companion --platform=win32 --arch=x64 --overwrite"
   },
   "devDependencies": {
     "electron": "^31.0.0",
