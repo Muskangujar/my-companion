@@ -1,0 +1,15 @@
+{
+  "name": "companion-app",
+  "version": "1.0.0",
+  "description": "Desktop companion notification app",
+  "author": "companion-dev",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . Companion --platform=win32 --arch=x64 --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}

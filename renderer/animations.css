@@ -1,0 +1,23 @@
+@keyframes pulse-glow {
+
+      0%,
+      100% {
+        opacity: 0.35;
+      }
+
+      50% {
+        opacity: 0.9;
+      }
+    }
+
+@keyframes bob {
+
+      0%,
+      100% {
+        margin-bottom: 0px;
+      }
+
+      50% {
+        margin-bottom: 6px;
+      }
+    }

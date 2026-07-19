@@ -1,0 +1,4 @@
+node_modules/
+dist/
+Companion-win32-x64/
+package-lock.json

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Companion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+
+<body>
+
+  <div class="companion-container">
+    <div class="companion-wrap" id="companionWrap">
+      <div class="bubble" id="bubble">
+        <span class="tag" id="bubbleTag">Meetings</span>
+        <span id="bubbleText">Your Teams meeting starts in 10 minutes.</span>
+      </div>
+      <div class="companion-figure">
+        <div class="figure-spacer"></div>
+        <img class="front" src="assets/avatar-front.png" alt="Companion, front view">
+        <img class="back" src="assets/avatar-back.png" alt="Companion, back view">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+
+</html>
