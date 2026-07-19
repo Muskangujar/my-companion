@@ -62,8 +62,12 @@ function checkLocalOutlook(mainWindow) {
         $now = Get-Date
         $soon = $now.AddMinutes(15)
         
-        # Format dates for query filter
-        $filter = "[Start] >= '" + $now.ToString("g") + "' AND [Start] <= '" + $soon.ToString("g") + "'"
+        # Format dates using InvariantCulture to ensure MM/dd/yyyy hh:mm tt format, which is locale-independent for Outlook Jet query
+        $culture = [System.Globalization.CultureInfo]::InvariantCulture
+        $nowStr = $now.ToString("MM/dd/yyyy hh:mm tt", $culture)
+        $soonStr = $soon.ToString("MM/dd/yyyy hh:mm tt", $culture)
+        
+        $filter = "[Start] >= '$nowStr' AND [Start] <= '$soonStr'"
         
         $items = $calendar.Items
         $items.IncludeRecurrences = $true
