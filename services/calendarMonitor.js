@@ -51,18 +51,16 @@ function checkLocalOutlook(mainWindow) {
       return;
     }
 
-    // PowerShell script to query Outlook calendar items starting in the next 15 minutes
     const psScript = `
       $ErrorActionPreference = 'Stop'
       try {
         $outlook = New-Object -ComObject Outlook.Application
         $namespace = $outlook.GetNamespace('MAPI')
-        $calendar = $namespace.GetDefaultFolder(9) # 9 = olFolderCalendar
+        $calendar = $namespace.GetDefaultFolder(9)
         
         $now = Get-Date
         $soon = $now.AddMinutes(15)
         
-        # Format dates using InvariantCulture to ensure MM/dd/yyyy hh:mm tt format, which is locale-independent for Outlook Jet query
         $culture = [System.Globalization.CultureInfo]::InvariantCulture
         $nowStr = $now.ToString("MM/dd/yyyy hh:mm tt", $culture)
         $soonStr = $soon.ToString("MM/dd/yyyy hh:mm tt", $culture)
@@ -75,7 +73,6 @@ function checkLocalOutlook(mainWindow) {
         $restricted = $items.Restrict($filter)
         
         foreach ($item in $restricted) {
-          # Output format: unique_id;subject;start_time
           Write-Output ($item.EntryID + ';' + $item.Subject + ';' + $item.Start.ToString("o"))
         }
       } catch {
