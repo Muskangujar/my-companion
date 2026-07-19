@@ -1,5 +1,5 @@
 {
-  "waterIntervalMinutes": 120,
+  "waterIntervalMinutes": 0.1,
   "breakAfterMinutes": 90,
   "batteryThreshold": 20,
   "calendar": {

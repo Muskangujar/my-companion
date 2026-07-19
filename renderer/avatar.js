@@ -1,33 +1,55 @@
 import { sleep } from "./helpers.js";
 
-let companionWrap;
+let companionWrap, frontVideo, backImage;
 
 export function initAvatar() {
   companionWrap = document.getElementById("companionWrap");
+  frontVideo = document.getElementById("avatarFront");
+  backImage = document.getElementById("avatarBack");
+
+  // Start with both paused/hidden
+  frontVideo.pause();
+  frontVideo.currentTime = 0;
+  backImage.classList.add("hidden");
 }
 
-// Short pause before the avatar appears.
+// Short pause before she appears.
 export async function peek() {
-  await sleep(650);
+  await sleep(400);
 }
 
-// Slide in, front view, walking bob.
+// Slide in — play the front WebM video.
 export async function walkIn() {
-  companionWrap.classList.remove("turned");
-  companionWrap.classList.add("walking");
+  frontVideo.classList.remove("hidden");
+  backImage.classList.add("hidden");
+
+  frontVideo.currentTime = 0;
+  frontVideo.play();
+
   companionWrap.classList.add("visible");
   await sleep(750);
-  companionWrap.classList.remove("walking");
 }
 
+// Swap to the static back PNG image.
 export async function turnAround() {
-  companionWrap.classList.add("turned");
-  await sleep(340);
+  backImage.classList.remove("hidden");
+  
+  // Brief crossfade overlap
+  await sleep(150);
+
+  frontVideo.classList.add("hidden");
+  frontVideo.pause();
+
+  await sleep(200);
 }
 
+// Slide off screen while showing the back image.
 export async function walkOff() {
-  companionWrap.classList.add("walking");
   companionWrap.classList.remove("visible");
   await sleep(750);
-  companionWrap.classList.remove("walking");
+
+  backImage.classList.add("hidden");
+  frontVideo.classList.remove("hidden");
+  frontVideo.pause();
+  frontVideo.currentTime = 0;
 }

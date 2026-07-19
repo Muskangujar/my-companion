@@ -61,7 +61,7 @@
 
     .companion-wrap {
       position: absolute;
-      bottom: 10px;
+      bottom: -15px; /* Sinks her slightly into the taskbar area by ~0.4cm */
       right: 26px;
       width: 132px;
       height: auto;
@@ -83,46 +83,28 @@
     .companion-figure {
       position: relative;
       width: 100%;
+      aspect-ratio: 1 / 2;
     }
 
+    .companion-figure video,
     .companion-figure img {
-      width: 100%;
-      display: block;
-      filter: drop-shadow(0 14px 18px rgba(43, 46, 56, 0.25)) brightness(1.05) contrast(1.1);
       position: absolute;
       top: 0;
       left: 0;
-      transition: opacity 0.32s ease, transform 0.32s ease;
-      background-color: transparent;
-      background-image: url('data:image/svg+xml,...')
-    }
-
-    .companion-figure img.back {
-      opacity: 0;
-      transform: scaleX(0.94);
-    }
-
-    .companion-figure img.front {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .companion-wrap.turned .companion-figure img.front {
-      opacity: 0;
-      transform: scaleX(0.94);
-    }
-
-    .companion-wrap.turned .companion-figure img.back {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .figure-spacer {
       width: 100%;
-      padding-top: 200%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 14px 18px rgba(43, 46, 56, 0.22));
+      background: transparent;
+      opacity: 1;
+      transition: opacity 0.15s ease;
     }
 
-    /* keeps layout height stable */
+    .companion-figure video.hidden,
+    .companion-figure img.hidden {
+      opacity: 0;
+    }
 
     .bubble {
       position: absolute;
